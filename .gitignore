@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+node_modules
+__pycache__/
+*.pyc
+.DS_Store
+# данные клиентов и их планы
+proekty/*/
+!proekty/README.md
+bot/users.json
+bot/journal.jsonl
+bot/photos/
+bot/orders/
