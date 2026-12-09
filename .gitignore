@@ -10,6 +10,7 @@ __pycache__/
 # данные клиентов и их планы
 proekty/*/
 !proekty/README.md
+!proekty/primer/
 bot/users.json
 bot/journal.jsonl
 bot/photos/

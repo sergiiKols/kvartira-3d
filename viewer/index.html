@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>kvartira-3d — просмотр</title>
+<style>html,body{margin:0;height:100%;background:#1b1f27;color:#ddd;font:14px system-ui}
+#info{position:fixed;left:10px;top:10px;background:#0009;padding:8px 12px;border-radius:6px;max-width:340px}
+#info b{color:#fff}.warn{color:#ffb86b}</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head><body><div id="info">загрузка…</div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const data = await (await fetch('layout.json')).json();
+const H = data.height, T = 0.1;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x1b1f27);
+const cam = new THREE.PerspectiveCamera(50, innerWidth/innerHeight, 0.1, 200);
+const ren = new THREE.WebGLRenderer({antialias:true}); ren.setSize(innerWidth, innerHeight); document.body.appendChild(ren.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 1.1));
+const sun = new THREE.DirectionalLight(0xffffff, 1.2); sun.position.set(8, 14, 6); scene.add(sun);
+// план: x вправо, y вниз -> three: X=x, Z=y, Y=высота
+const box = (x0,z0,x1,z1,y0,y1,color) => {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(x1-x0, y1-y0, z1-z0), new THREE.MeshStandardMaterial({color}));
+  m.position.set((x0+x1)/2, (y0+y1)/2, (z0+z1)/2); scene.add(m); return m;
+};
+let minX=1e9,minZ=1e9,maxX=-1e9,maxZ=-1e9;
+for (const r of data.rooms) {
+  minX=Math.min(minX,r.x);minZ=Math.min(minZ,r.y);maxX=Math.max(maxX,r.x+r.w);maxZ=Math.max(maxZ,r.y+r.d);
+  box(r.x, r.y, r.x+r.w, r.y+r.d, -0.05, 0, r.type==='bathroom'?0x9fb4c4:0xc8b79c);
+  const x1=r.x+r.w, z1=r.y+r.d;
+  const walls = {N:[r.x,r.y,x1,r.y], S:[r.x,z1,x1,z1], W:[r.x,r.y,r.x,z1], E:[x1,r.y,x1,z1]};
+  for (const [w,[ax,az,bx,bz]] of Object.entries(walls)) {
+    const horiz = w==='N'||w==='S', base = horiz?ax:az, len = horiz?r.w:r.d;
+    const ops = [...r.doors.map(o=>({...o,z0:0,z1:2.05})), ...r.windows.map(o=>({...o,z0:0.9,z1:2.1}))].filter(o=>o.wall===w);
+    const seg = (a,b,y0,y1) => { if (b-a<1e-3) return;
+      if (horiz) box(base+a, az-T/2, base+b, az+T/2, y0, y1, 0xe9e6df);
+      else box(ax-T/2, base+a, ax+T/2, base+b, y0, y1, 0xe9e6df); };
+    let cur = 0;
+    for (const o of ops.sort((p,q)=>p.pos-q.pos)) {
+      const a = Math.max(0,o.pos*len-o.width/2), b = Math.min(len,o.pos*len+o.width/2);
+      seg(cur,a,0,H); seg(a,b,o.z1,H); if (o.z0>0) seg(a,b,0,o.z0); cur=b;
+    }
+    seg(cur,len,0,H);
+  }
+  for (const i of r.items) box(i.x, i.y, i.x+i.w, i.y+i.d, 0, i.h, new THREE.Color(i.color));
+}
+const cx=(minX+maxX)/2, cz=(minZ+maxZ)/2, span=Math.max(maxX-minX,maxZ-minZ);
+cam.position.set(cx, span*1.7, cz+span*0.45);
+const ctl = new OrbitControls(cam, ren.domElement); ctl.target.set(cx,0,cz); ctl.update();
+const area = data.rooms.reduce((s,r)=>s+r.area_m2,0).toFixed(1);
+document.getElementById('info').innerHTML = `<b>${data.name||'квартира'}</b><br>комнат: ${data.rooms.length}, ${area} м²<br>`+
+  data.rooms.map(r=>`${r.id}: ${r.area_m2} м², предметов ${r.items.length}`).join('<br>')+
+  (data.warnings.length? '<br><span class="warn">'+data.warnings.join('<br>')+'</span>':'');
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight)});
+ren.setAnimationLoop(()=>ren.render(scene,cam));
+</script></body></html>

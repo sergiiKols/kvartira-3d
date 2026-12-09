@@ -1,0 +1,15 @@
+{
+  "name": "Пример: 2-комнатная, учебные данные",
+  "rooms": [
+    {"id": "hall",    "type": "hall",     "x": 0.0, "y": 0.0, "w": 2.4, "d": 3.0,
+     "doors": [{"wall": "S", "pos": 0.5, "width": 0.9}], "windows": []},
+    {"id": "bedroom", "type": "bedroom",  "x": 2.4, "y": 0.0, "w": 3.6, "d": 4.0,
+     "doors": [{"wall": "W", "pos": 0.3, "width": 0.8}], "windows": [{"wall": "N", "pos": 0.5, "width": 1.5}]},
+    {"id": "living",  "type": "living",   "x": 6.0, "y": 0.0, "w": 4.2, "d": 4.5,
+     "doors": [{"wall": "W", "pos": 0.25, "width": 0.9}], "windows": [{"wall": "N", "pos": 0.5, "width": 1.8}]},
+    {"id": "kitchen", "type": "kitchen",  "x": 0.0, "y": 3.0, "w": 3.0, "d": 3.5,
+     "doors": [{"wall": "N", "pos": 0.5, "width": 0.8}], "windows": [{"wall": "S", "pos": 0.5, "width": 1.2}]},
+    {"id": "bath",    "type": "bathroom", "x": 3.0, "y": 4.0, "w": 2.5, "d": 2.0,
+     "doors": [{"wall": "N", "pos": 0.3, "width": 0.7}], "windows": []}
+  ]
+}

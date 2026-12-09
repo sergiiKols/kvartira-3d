@@ -1,0 +1,30 @@
+{
+  "_comment": "Размеры в метрах. front — свободная глубина перед предметом (зона доступа). Источники норм не подтверждены: значения рабочие, до проверки по СП/ГОСТ и каталогу.",
+  "min_prohod": 0.6,
+  "dver_zona": 0.9,
+  "vysota_sten": 2.7,
+  "oknо_visota": [0.9, 2.1],
+  "komnaty": {
+    "bedroom":  ["bed", "wardrobe", "desk"],
+    "living":   ["sofa", "tv_stand", "bookcase"],
+    "kitchen":  ["kitchen_run", "fridge", "dining_table"],
+    "bathroom": ["bath", "toilet", "sink", "washer"],
+    "hall":     ["hall_wardrobe"]
+  },
+  "predmety": {
+    "bed":           {"name": "Кровать 160",   "w": 1.6, "d": 2.0, "h": 0.5,  "front": 0.6, "color": "#8aa7c7"},
+    "wardrobe":      {"name": "Шкаф",          "w": 1.2, "d": 0.6, "h": 2.1,  "front": 0.8, "color": "#b08968"},
+    "desk":          {"name": "Стол",          "w": 1.2, "d": 0.6, "h": 0.75, "front": 0.8, "color": "#c9a66b"},
+    "sofa":          {"name": "Диван",         "w": 2.2, "d": 0.9, "h": 0.85, "front": 0.8, "color": "#7a8f6a"},
+    "tv_stand":      {"name": "Тумба ТВ",      "w": 1.5, "d": 0.4, "h": 0.5,  "front": 0.6, "color": "#6b5b4b"},
+    "bookcase":      {"name": "Стеллаж",       "w": 0.9, "d": 0.35,"h": 1.8,  "front": 0.6, "color": "#a68a64"},
+    "kitchen_run":   {"name": "Кухня 2,4 м",   "w": 2.4, "d": 0.6, "h": 0.9,  "front": 1.0, "color": "#d8d2c4"},
+    "fridge":        {"name": "Холодильник",   "w": 0.6, "d": 0.65,"h": 1.8,  "front": 0.8, "color": "#e8e8e8"},
+    "dining_table":  {"name": "Обеденный стол","w": 1.1, "d": 0.7, "h": 0.75, "front": 0.7, "color": "#c9a66b"},
+    "bath":          {"name": "Ванна 1,7",     "w": 1.7, "d": 0.7, "h": 0.55, "front": 0.6, "color": "#f2f2f2"},
+    "toilet":        {"name": "Унитаз",        "w": 0.4, "d": 0.7, "h": 0.8,  "front": 0.6, "color": "#ffffff"},
+    "sink":          {"name": "Раковина",      "w": 0.6, "d": 0.5, "h": 0.85, "front": 0.7, "color": "#ffffff"},
+    "washer":        {"name": "Стиральная м.", "w": 0.6, "d": 0.6, "h": 0.85, "front": 0.7, "color": "#dddddd"},
+    "hall_wardrobe": {"name": "Шкаф прихожей", "w": 1.0, "d": 0.5, "h": 2.1,  "front": 0.8, "color": "#b08968"}
+  }
+}
